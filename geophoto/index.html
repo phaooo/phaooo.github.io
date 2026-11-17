@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geophoto — Put every photo back where it was taken</title>
+<meta name="description" content="Geophoto reads where and when a photo was taken, adds a small map in the photo’s own colors, and lays it out as one picture to share. For iPhone and iPad.">
+<meta name="theme-color" content="#0b1422">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<script>
+(function () {
+  try {
+    var pages = { zh: "zh.html", ja: "ja.html" };
+    var picked = localStorage.getItem("geophoto.lang");
+    if (!picked) {
+      var from = document.referrer ? new URL(document.referrer) : null;
+      var here = location.pathname.replace(/[^/]*$/, "");
+      if (from && from.origin === location.origin && from.pathname.indexOf(here) === 0 &&
+          /(zh|ja|privacy(-zh|-ja)?)\.html$/.test(from.pathname)) return;
+      picked = (navigator.language || "").slice(0, 2).toLowerCase();
+    }
+    if (pages[picked]) location.replace(pages[picked] + location.hash);
+  } catch (e) {}
+})();
+</script>
+<link rel="alternate" hreflang="en" href="https://phaooo.github.io/geophoto/index.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://phaooo.github.io/geophoto/zh.html">
+<link rel="alternate" hreflang="ja" href="https://phaooo.github.io/geophoto/ja.html">
+<link rel="alternate" hreflang="x-default" href="https://phaooo.github.io/geophoto/index.html">
+<link rel="canonical" href="https://phaooo.github.io/geophoto/">
+<meta property="og:url" content="https://phaooo.github.io/geophoto/">
+<meta property="og:image" content="https://phaooo.github.io/geophoto/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Geophoto">
+<meta property="og:title" content="Geophoto — Put every photo back where it was taken">
+<meta property="og:description" content="Geophoto reads where and when a photo was taken, adds a small map in the photo’s own colors, and lays it out as one picture to share. For iPhone and iPad.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="maker" href="../" data-home aria-label="Peng Hao’s homepage"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="lo" d="M3 21Q11 12.5 21 12.5"/><path class="up" d="M3 11.5Q13 11.5 21 3"/></svg><span aria-hidden="true">PH</span></a>
+    <a class="brand" href="index.html"><img src="assets/icon-128.png" width="28" height="28" alt=""><span>Geophoto</span></a>
+    <nav class="nav" aria-label="Geophoto"><a href="index.html#templates">Templates</a><a href="index.html#features">Features</a><a href="privacy.html">Privacy</a></nav>
+    <div class="langs" role="group" aria-label="Language / 语言 / 言語"><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">中文</a><a href="index.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a><a href="ja.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></div>
+  </div>
+</header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <img class="hero-icon" src="assets/icon-256.png" width="76" height="76" alt="">
+        <h1>Put every photo back<br>where it was taken</h1>
+        <p class="lede">Geophoto reads where and when a photo was taken, adds a small map in the photo’s own colors, and lays it out as one picture to share.</p>
+        <div class="cta-row">
+          <span class="cta soon" data-store="Download on the App Store"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><circle cx="10" cy="10" r="3.2" fill="currentColor"/></svg><span data-label>Coming soon to the App Store</span></span>
+          <a class="text-link" href="#templates">See the templates</a>
+        </div>
+        <p class="meta">iPhone and iPad · Requires iOS 26.5 or later · No account needed</p>
+      </div>
+      <div class="hero-art">
+        <div class="fan">
+          <figure class="print left"><img src="assets/img/en/ticket.jpg" width="640" height="800" alt="A photo of a fishing boat at dusk made into a ticket, with a small map and the date on the stub" fetchpriority="high"></figure>
+          <figure class="print right"><img src="assets/img/en/fade.jpg" width="640" height="800" alt="A photo of a tree-lined path fading into a map of the same green" fetchpriority="high"></figure>
+          <figure class="print front"><img src="assets/img/en/trace.jpg" width="640" height="800" alt="A night photo with the nearby streets drawn over it as lines of light" fetchpriority="high"></figure>
+          <p class="stamp" aria-hidden="true"><b>35.6336° N&nbsp;&nbsp;139.8876° E</b>&nbsp;&nbsp;·&nbsp;&nbsp;2026.07.19&nbsp;&nbsp;23:26</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Three steps, one picture</h2>
+        <p>There is nothing to set up. Open a photo and the picture is already there.</p>
+      </div>
+      <ol class="steps">
+      <li><span class="n">01</span><h3>Choose a photo</h3><p>Pick one from your library, or tap Geophoto in the Photos share sheet.</p></li>
+      <li><span class="n">02</span><h3>The place and time appear</h3><p>A photo remembers where and when it was taken. Geophoto reads that, finds the place name, and draws a small map to match.</p></li>
+      <li><span class="n">03</span><h3>Save it or send it</h3><p>Export one picture in 4:5, 1:1, or 9:16, then save it to your library or share it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="templates">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Twelve templates</h2>
+        <p>Each one sets the photo, the map, the place name, and the date in a different way. Switch between them at any time.</p>
+      </div>
+      <ul class="templates">
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/fade.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Fade template"></div><figcaption><span class="name">Fade</span><span class="desc">The photo dissolves into the map along the horizon.</span></figcaption></figure></li>
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/ticket.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Ticket template"></div><figcaption><span class="name">Ticket</span><span class="desc">A photo card with a tear-off stub.</span></figcaption></figure></li>
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/trace.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Trace template"></div><figcaption><span class="name">Trace</span><span class="desc">Streets become lines of light, or ink on paper.</span></figcaption></figure></li>
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/margin.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Margin template"></div><figcaption><span class="name">Margin</span><span class="desc">A white border, like a print from the lab.</span></figcaption></figure></li>
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/underlayer.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Underlay template"></div><figcaption><span class="name">Underlay</span><span class="desc">The photo sinks into a pale map along an arc.</span></figcaption></figure></li>
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/glassCard.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Glass Card template"></div><figcaption><span class="name">Glass Card</span><span class="desc">A glass card floats over the photo, with white streets inside.</span></figcaption></figure></li>
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/split.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Split template"></div><figcaption><span class="name">Split</span><span class="desc">Photo above, map below, the name on the seam.</span></figcaption></figure></li>
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/label.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Label template"></div><figcaption><span class="name">Label</span><span class="desc">A spec label on the photo, with a line-drawn map.</span></figcaption></figure></li>
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/typeWindow.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Type Window template"></div><figcaption><span class="name">Type Window</span><span class="desc">The place name, set large, is a window onto the map.</span></figcaption></figure></li>
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/obi.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Obi template"></div><figcaption><span class="name">Obi</span><span class="desc">The name runs down a paper band, like the one on a Japanese book.</span></figcaption></figure></li>
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/orbit.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Orbit template"></div><figcaption><span class="name">Orbit</span><span class="desc">The photo sits in a round lens, with the map all around.</span></figcaption></figure></li>
+      <li class="template"><figure><div class="shot"><img src="assets/img/en/editorial.jpg" width="640" height="800" loading="lazy" decoding="async" alt="The Editorial template"></div><figcaption><span class="name">Editorial</span><span class="desc">A big date and a small map, like a magazine page.</span></figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Every detail is yours to change</h2>
+        <p>The first version is made for you. After that, everything on it can move.</p>
+      </div>
+      <div class="craft">
+        <figure class="phone"><img src="assets/img/en/editor.jpg" width="660" height="1434" loading="lazy" decoding="async" alt="The Geophoto editor on iPhone: the picture above, the template settings below"></figure>
+        <div class="features">
+        <div class="feature"><h3>A map in the photo’s colors</h3><p>Geophoto picks the key colors out of your photo and tints the map to match. You can also choose your own color, or keep the standard Apple map.</p></div>
+        <div class="feature"><h3>Move anything</h3><p>Drag and zoom the map, drop the marker on the exact spot, move the text, and change the font. The marker can be a range circle, a pin, or an icon from three sets.</p></div>
+        <div class="feature"><h3>Live Photos stay live</h3><p>Start with a Live Photo and you can export a Live Photo: the picture moves inside the template, and its sound comes along.</p></div>
+        <div class="feature"><h3>Three ratios, up to 3x</h3><p>4:5, 1:1, or 9:16, as PNG or JPEG, from 1080 pixels wide up to 3240. PNG keeps rounded corners and transparent backgrounds.</p></div>
+        <div class="feature"><h3>History keeps your pictures</h3><p>Every picture you export stays in History, sorted by when you edited it or when it was taken. Open one to keep editing.</p></div>
+        <div class="feature"><h3>No location? Search for one</h3><p>If a photo has no location, search for a place and set it yourself. You can also edit the place name whenever it isn’t right.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap promise">
+      <div>
+        <h2>Your photos stay on your device</h2>
+        <ul class="nots"><li>No accounts</li><li>No ads</li><li>No analytics</li><li>No third-party code</li></ul>
+      </div>
+      <div class="body">
+        <p>Geophoto has no servers of its own. To draw the map and find the place name, only the photo’s coordinates are sent to Apple’s map service. The photo itself never leaves your device unless you share it.</p>
+        <a class="text-link" href="privacy.html">Read the privacy policy</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon-128.png" width="24" height="24" alt=""><span>Geophoto</span></a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="mailto:phaooo678@gmail.com">Contact: phaooo678@gmail.com</a>
+    <a href="../" data-home>Made by Peng Hao</a>
+    <span>© 2026 Geophoto</span>
+    <p class="legal">Apple, App Store, iPhone, iPad, and Live Photos are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
