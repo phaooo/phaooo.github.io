@@ -42,6 +42,24 @@
   window.__phLang = l;
 })();
 </script>
+<script>
+/* Open the page once with #no-count to leave this browser out of both visit counters; open it again to count it again */
+if (location.hash === "#no-count") {
+  try {
+    var off = localStorage.getItem("umami.disabled") !== "1";
+    if (off) { localStorage.setItem("umami.disabled", "1"); localStorage.setItem("skipgc", "t"); }
+    else { localStorage.removeItem("umami.disabled"); localStorage.removeItem("skipgc"); }
+    addEventListener("DOMContentLoaded", function () {
+      var d = document.createElement("p");
+      d.textContent = off ? "Visits from this browser are no longer counted." : "Visits from this browser are counted again.";
+      d.style.cssText = "position:fixed;left:16px;bottom:16px;z-index:99;margin:0;padding:12px 16px;border-radius:6px;background:#17130B;color:#fff;font:600 15px system-ui";
+      document.body.appendChild(d); setTimeout(function () { d.remove(); }, 6000);
+    });
+  } catch (e) {}
+}
+</script>
+<!-- Umami analytics (no cookies); data-domains keeps previews and local copies out -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="0d88a1ec-9856-4fdb-aba3-32b550d1823d" data-domains="phaooo.github.io" data-exclude-hash="true"></script>
 <style>
 /* Design: the yellow room. Lithography happens under yellow light, because the violet end of the spectrum is what exposes the resist.
    Yellow is the ground, ink draws on it, and violet is kept for one thing: the second cyclotron resonance and the field that shapes it. */
@@ -1415,6 +1433,40 @@ $$("#geoMore, #geoPrivacy").forEach(a => a.addEventListener("click", () => store
 applyLang(lang);
 Plot.init();
 Explainer.init();
+/* ---------- visit events for Umami: each is sent at most once per page load ---------- */
+{
+  const sent = new Set();
+  const track = name => { if (sent.has(name)) return; sent.add(name); try { if (window.umami) window.umami.track(name); } catch (e) {} };
+  // a section counts as seen after two seconds in the middle of the window
+  const SEEN = { "now": "view-latest", "research": "view-research", "r-question": "view-gate", "earlier": "view-undergraduate", "cyclesafe": "view-cyclesafe", "geophoto": "view-geophoto", "about": "view-about", "timeline": "view-timeline", "contact": "view-contact" };
+  if ("IntersectionObserver" in window) {
+    const wait = {};
+    const seen = new IntersectionObserver(es => es.forEach(en => {
+      const id = en.target.id;
+      clearTimeout(wait[id]);
+      if (en.isIntersecting) wait[id] = setTimeout(() => track(SEEN[id]), 2000);
+    }), { rootMargin: "-45% 0px -45% 0px" });
+    Object.keys(SEEN).forEach(id => seen.observe(document.getElementById(id)));
+  }
+  const on = (sel, type, name) => $$(sel).forEach(el => el.addEventListener(type, () => track(typeof name === "function" ? name(el) : name)));
+  on("#coupling", "input", "try-coupling-slider");
+  on("#gateV", "input", "try-gate-slider");
+  on('a[href*="s42005-026-02513-x"]', "click", "click-paper");
+  on("#csCode", "click", "click-cyclesafe-code");
+  on("#geoMore", "click", "click-geophoto");
+  on("#email", "click", "click-email");
+  on("#copyBtn", "click", "copy-email");
+  on(".lang button", "click", el => "language-" + el.dataset.lang);
+  $("#links").addEventListener("click", e => { const a = e.target.closest("a"); if (a) track("click-" + a.textContent.trim().toLowerCase().replace(/\s+/g, "-")); });
+  let secs = 0;                              // time with the page actually in view
+  const tick = setInterval(() => {
+    if (document.visibilityState !== "visible") return;
+    secs++;
+    if (secs === 30) track("stay-30s");
+    if (secs === 120) { track("stay-2min"); clearInterval(tick); }
+  }, 1000);
+}
+
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { Plot.redraw(); Gate.redraw(); });
 })();
 </script>

@@ -11,7 +11,10 @@
 - 主题：浅色 / 深色，默认跟随系统，右上角可切换
 - 部署：GitHub Pages（Deploy from a branch → `main` / `root`）
 - 字体：Google Fonts（运行时按需加载）：Funnel Display（标题）、Funnel Sans（正文）、Noto Sans SC / JP（中日文）、STIX Two Text（公式与物理量符号）
-- 访问统计：GoatCounter（`index.html` 末尾的脚本）
+- 访问统计：都不使用 cookie，只在主页上，`geophoto/` 里没有
+  - Umami（`<head>` 里的脚本）：按匿名访客查看，另外记录看到的区块、滑块、链接点击和停留时间，事件列表在脚本末尾的 "visit events for Umami"
+  - GoatCounter（`index.html` 末尾的脚本）：长期总访问量
+  - 不统计自己的访问：在自己的浏览器里打开一次 <https://phaooo.github.io/#no-count>，再打开一次恢复
 
 ## 页面结构
 
